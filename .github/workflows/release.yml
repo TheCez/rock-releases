@@ -1,7 +1,12 @@
-# The Release action of a source repository asks, with release/<tag>, to make a beta the latest version after a test on a watch.
-name: Make latest
+# The one button after a test on a watch: makes the newest betas the latest versions.
+name: Release
 on:
-  push: { branches: ['release/**'] }
+  workflow_dispatch:
+    inputs:
+      app: { description: 'Rock Updater', type: boolean, default: false }
+      espruino: { description: 'Espruino', type: boolean, default: false }
+      pebbleos: { description: 'PebbleOS', type: boolean, default: false }
+      tested: { description: 'Versions you tested, as the app shows them, such as: 2.10 2v29.655 (empty: the newest)', default: '' }
 permissions: { contents: write }
 concurrency: { group: release }
 jobs:
@@ -9,9 +14,5 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
-        run: |
-          tag="${GITHUB_REF_NAME#release/}"
-          gh release view "$tag" --json body -q .body | sed 's/^Passed the automatic checks\. Not tried on a watch yet\.\r*$/Tried on a watch./' > /tmp/notes.md
-          gh release edit "$tag" --prerelease=false --latest=$([[ "$tag" == app-* ]] && echo true || echo false) --notes-file /tmp/notes.md
-          git push -q origin --delete "$GITHUB_REF_NAME"; echo "$tag is now the latest version." >> "$GITHUB_STEP_SUMMARY"
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", APP: "${{ inputs.app }}", ESPRUINO: "${{ inputs.espruino }}", PEBBLEOS: "${{ inputs.pebbleos }}", TESTED: "${{ inputs.tested }}" }
+        run: ./release.sh
