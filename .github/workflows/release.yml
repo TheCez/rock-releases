@@ -1,0 +1,20 @@
+# After trying a beta on a watch: make it the latest version. Rock Updater then offers it to everyone, and not as a beta any more.
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: 'Which beta did you test?', type: choice, options: [pebbleos, espruino, app], required: true }
+      tag: { description: 'Exact tag (empty: the newest beta)', default: '' }
+permissions: { contents: write }
+concurrency: { group: release }
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", WHAT: "${{ inputs.what }}", TAG: "${{ inputs.tag }}" }
+        run: |
+          [ -n "$TAG" ] || TAG="$(gh api "repos/$GH_REPO/releases?per_page=100" | jq -r --arg p "$WHAT-" '[.[] | select(.tag_name | startswith($p))] | sort_by(.published_at) | last | select(.prerelease) | .tag_name')"
+          [[ "$TAG" == "$WHAT"-* ]] || { echo "::error::There is no $WHAT beta that is newer than the latest version"; exit 1; }
+          gh release edit "$TAG" --prerelease=false --latest=$([ "$WHAT" = app ] && echo true || echo false)
+          gh release view "$TAG" --json body -q .body | sed 's/^Passed the automatic checks\. Not tried on a watch yet\.$/Tried on a watch./' > /tmp/notes.md
+          gh release edit "$TAG" --notes-file /tmp/notes.md; echo "$TAG is now the latest version." >> "$GITHUB_STEP_SUMMARY"
