@@ -42,8 +42,9 @@ Every build passes `check.py` before it appears: checksums, no changes to the wa
 - `check.py` and the workflows here: Apache-2.0.
 - Espruino: [MPL-2.0](https://mozilla.org/MPL/2.0/), changed for the Rock; notices in the `NOTICES.txt` of each release.
 
-The repositories with our changes aren't public yet. **For the source code of any build here, open an issue: you get it free of charge.** Each release
-names the upstream commit it was made from. Rights holders with a concern: please open an issue too, and it will be taken care of.
+Source code: [pebbleos-kospet-rock](https://github.com/TheCez/pebbleos-kospet-rock), [espruino-kospet-rock](https://github.com/TheCez/espruino-kospet-rock) and
+[rock-updater](https://github.com/TheCez/rock-updater); the newest is on the branch `beta`. Each firmware release names the upstream commit it was made from. Rights holders
+with a concern: please open an issue, and it will be taken care of.
 
 ## Credits
 
