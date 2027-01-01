@@ -5,11 +5,11 @@ Downloads for the **Kospet Rock** (also named C16): the phone app and two system
 > Unofficial hobby builds, at your own risk. Not made, endorsed or supported by Kospet, Core Devices, Espruino (Pur3 Ltd) or DaFlasher.
 > Pebble and PebbleOS are trademarks of Core Devices LLC.
 
-| Tag | What | Based on |
-| --- | --- | --- |
-| `app-…` | **Rock Updater**, the Android app (12 or newer) | |
-| `pebbleos-…` | PebbleOS for the Rock | [coredevices/PebbleOS](https://github.com/coredevices/PebbleOS) |
-| `espruino-…` | Espruino for the Rock, runs many Bangle.js 2 apps | [espruino/Espruino](https://github.com/espruino/Espruino) |
+| Download | What | Source code | Based on |
+| --- | --- | --- | --- |
+| [`app-…`](https://github.com/TheCez/rock-releases/releases) | **Rock Updater**, the Android app (12 or newer) | [rock-updater](https://github.com/TheCez/rock-updater) | |
+| [`pebbleos-…`](https://github.com/TheCez/rock-releases/releases) | **PebbleOS** for the Rock | [pebbleos-kospet-rock](https://github.com/TheCez/pebbleos-kospet-rock) | [coredevices/PebbleOS](https://github.com/coredevices/PebbleOS) |
+| [`espruino-…`](https://github.com/TheCez/rock-releases/releases) | **Espruino** for the Rock, runs many Bangle.js 2 apps | [espruino-kospet-rock](https://github.com/TheCez/espruino-kospet-rock) | [espruino/Espruino](https://github.com/espruino/Espruino) |
 
 ## Install
 
