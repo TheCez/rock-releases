@@ -1,4 +1,4 @@
-# The one button after a test on a watch: makes the newest betas the latest versions.
+# The one button after a test on a watch: makes the newest betas the latest versions, and brings main of their source repositories to them.
 name: Release
 on:
   workflow_dispatch:
@@ -16,3 +16,18 @@ jobs:
       - uses: actions/checkout@v7
       - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", APP: "${{ inputs.app }}", ESPRUINO: "${{ inputs.espruino }}", PEBBLEOS: "${{ inputs.pebbleos }}", TESTED: "${{ inputs.tested }}" }
         run: ./release.sh
+  main:
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions: { contents: read }
+    environment: release # has the keys, one per repository; only for this repository's main branch
+    strategy:
+      fail-fast: false
+      matrix: { system: [app, espruino, pebbleos] }
+    steps:
+      - if: inputs[matrix.system]
+        uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - if: inputs[matrix.system]
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", KEY: "${{ secrets[format('MAIN_KEY_{0}', matrix.system)] }}" }
+        run: ./merge.sh "${{ matrix.system }}"

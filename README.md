@@ -30,7 +30,7 @@ If a transfer stops, start the same step again. [Obtainium](https://github.com/I
 Builds arrive here by themselves when PebbleOS or Espruino move on. They passed all automatic checks, but nobody has run them on a watch yet:
 GitHub shows them as **Pre-release**, Rock Updater as **Beta**. Once one has proved itself on a real watch, it becomes the latest version.
 
-(For the maintainer: *Actions → Release → Run workflow*, and tick what was tested.)
+(For the maintainer: *Actions → Release → Run workflow*, and tick what was tested. That also brings `main` of the source repositories to those builds.)
 
 Every build passes `check.py` before it appears: checksums, no changes to the watch's bootloader, and sizes that keep both systems apart.
 
