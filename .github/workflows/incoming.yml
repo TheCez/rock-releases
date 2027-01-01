@@ -16,7 +16,7 @@ jobs:
           python3 main/check.py build/incoming
           cd build/incoming; tag="$(python3 -c 'import json; print(json.load(open("release.json"))["tag"])')"; title="$(python3 -c 'import json; print(json.load(open("release.json"))["title"])')"
           [ "$GITHUB_REF_NAME" = "incoming/$tag" ]
-          mv notes.md /tmp/notes.md; rm release.json; sha256sum * >> /tmp/sums; { echo; echo '```'; cat /tmp/sums; echo '```'; } >> /tmp/notes.md
+          { echo "**First time? The watch needs another bootloader before anything here works: [how to install](https://github.com/$GH_REPO#install).**"; echo; cat notes.md; } > /tmp/notes.md; rm notes.md; rm release.json; sha256sum * >> /tmp/sums; { echo; echo '```'; cat /tmp/sums; echo '```'; } >> /tmp/notes.md
           if gh release view "$tag" >/dev/null 2>&1; then echo "$tag is already out" | tee -a "$GITHUB_STEP_SUMMARY"
           else gh release create "$tag" --target main --prerelease --title "$title" --notes-file /tmp/notes.md *; echo "Beta: $title" >> "$GITHUB_STEP_SUMMARY"; fi
           git push -q origin --delete "incoming/$tag"

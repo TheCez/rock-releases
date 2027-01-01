@@ -13,9 +13,46 @@ Downloads for the **Kospet Rock** (Hopofit C16): the phone app and two systems f
 
 ## Install
 
-The watch needs the Espruino bootloader once; [fanoush's guide](https://github.com/fanoush/ds-d6/tree/master/espruino/DFU/Magic3) shows how to get
-it there with [DaFlasher](https://github.com/atc1441/DaFlasherFiles). Then install Rock Updater from the newest `app-…` release. It finds,
-checks and downloads everything else from here, and updates itself.
+**A watch with its original firmware needs another bootloader first.** Rock Updater can't do that step, and nothing here installs without it.
+
+### 1. Once: the bootloader
+
+Follow [fanoush's guide](https://github.com/fanoush/ds-d6/tree/master/espruino/DFU/Magic3), from start to finish. In short: [DaFlasher](https://github.com/atc1441/DaFlasherFiles)
+puts a first, old Espruino on the watch, and from there you install the bootloader.
+
+> **There is no way back to the original firmware, and a mistake here can make the watch unusable for good.** Charge it fully first, and don't
+> restart it or let it run empty halfway through. The guide says which firmware versions it was tried with (Kospet Rock: MOY-NAX3).
+
+It worked if the watch shows up over Bluetooth as **`DfuTarg`**.
+
+### 2. Rock Updater
+
+Install `RockUpdater.apk` from the newest [`app-…` release](https://github.com/TheCez/rock-releases/releases) on your phone (Android 12 or newer). Under **Versions**, choose *Latest*, or
+*Beta* if there is no latest version yet. Then download Espruino and PebbleOS in the app, **before** the next step: `DfuTarg` only waits about
+90 seconds.
+
+### 3. Espruino first
+
+1. Bring the watch into `DfuTarg`. If it already runs Espruino, the app can also find it without this.
+2. The app says "Ready in update mode". Tap **Install Espruino**, and keep the watch close to the phone.
+3. Wait until the watch has started Espruino and shows its screen.
+
+### 4. Then PebbleOS
+
+With Espruino running, tap **Switch to PebbleOS**. The first time takes longest, because PebbleOS's assets are sent too. Then pair the watch in the
+Pebble app.
+
+From now on, switch between the two in Rock Updater whenever you like. Each keeps its apps, settings and its own Bluetooth pairing.
+
+*Why Espruino first?* The app can install PebbleOS straight from `DfuTarg` too, but that hasn't been tried on a fresh watch. Espruino first is the
+order that is known to work.
+
+### If something goes wrong
+
+- **The app doesn't find the watch:** `DfuTarg` may have timed out. Bring the watch into it again, with the app open.
+- **The transfer stopped:** the watch stays in update mode or returns to it. Start the same step again.
+- **PebbleOS runs, but the app can't restart it:** hold POWER for 6 seconds. In Espruino: Settings, Utilities, Reboot to DFU.
+
 [Obtainium](https://github.com/ImranR98/Obtainium) works for the app too: this repository, with the release title filter `Rock Updater`.
 
 ## Beta and latest
