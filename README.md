@@ -21,10 +21,7 @@ checks and downloads everything else from here, and updates itself.
 ## Beta and latest
 
 Builds arrive here by themselves when PebbleOS or Espruino move on. They passed all automatic checks, but nobody has run them on a watch yet:
-GitHub shows them as **Pre-release**, Rock Updater as **Beta**. Once one has proved itself on a real watch, the **Release** action makes it the
-latest version.
-
-*For the maintainer:* Actions → Release → Run workflow → choose what you tested.
+GitHub shows them as **Pre-release**, Rock Updater as **Beta**. Once one has proved itself on a real watch, it becomes the latest version.
 
 Every build passes `check.py` before it appears: checksums, no changes to the watch's bootloader, and sizes that keep both systems apart.
 
