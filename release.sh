@@ -1,6 +1,6 @@
 #!/bin/bash
 # Makes betas the latest version, after a test on a watch. Usage: APP=true ESPRUINO=true PEBBLEOS=true [TESTED="2.10 2v29.655"] release.sh
-# The repositories with the source code see it within a day, and merge the branch of that build into main.
+# In the repositories with the source code, "Merge what was released" then merges that build into main.
 set -euo pipefail
 list="$(gh release list -L 100 --json tagName,name,isPrerelease,isDraft,publishedAt)"; todo=()
 for s in app:"${APP:-}" espruino:"${ESPRUINO:-}" pebbleos:"${PEBBLEOS:-}"; do
