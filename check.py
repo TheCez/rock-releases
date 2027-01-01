@@ -22,7 +22,7 @@ def bundle(data, system):
 
 def check(folder):
     r = json.load(open(folder + "/release.json")); tag = r["tag"]
-    assert re.fullmatch(r"(pebbleos-v[\d.]+|espruino-2v[\d.]+)-rock\d+|app-[\d.]+", tag), "tag"
+    assert re.fullmatch(r"(pebbleos-v[\d.]+|espruino-\d+v[\d.]+)-(rock\d+|\d{3,5})|app-[\d.]+", tag), "tag"
     system = tag.split("-")[0]; files = set(os.listdir(folder)) - {"release.json", "notes.md"}
     assert files == {NAMES[system]} or system == "espruino" and files == {NAMES[system], "NOTICES.txt"}, files
     data = open(f"{folder}/{NAMES[system]}", "rb").read()
