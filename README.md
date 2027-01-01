@@ -1,6 +1,6 @@
 # Rock releases
 
-Downloads for the **Kospet Rock** (Hopofit C16): the phone app and two systems for the watch, which can live side by side on it.
+Downloads for the **Kospet Rock** (also named C16): the phone app and two systems for the watch, which can live side by side on it.
 
 > Unofficial hobby builds, at your own risk. Not made, endorsed or supported by Kospet, Core Devices, Espruino (Pur3 Ltd) or DaFlasher.
 > Pebble and PebbleOS are trademarks of Core Devices LLC.
